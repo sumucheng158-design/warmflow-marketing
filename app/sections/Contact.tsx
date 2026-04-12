@@ -29,9 +29,9 @@ export default function Contact() {
             transition={{ duration: 0.7, delay: 0.1 }}>
             <div className="space-y-6 mb-10">
               {[
-                { icon: <Mail size={18} />, label: "Email", val: "hello@warmflow.tw" },
-                { icon: <Phone size={18} />, label: "Phone", val: "+886 2 1234 5678" },
-                { icon: <MapPin size={18} />, label: "Address", val: "台北市大安區光復南路XX號" },
+                { icon: <Mail size={18} />, label: "Email", val: "warmflow2021@gmail.tw" },
+                { icon: <Phone size={18} />, label: "Phone", val: "+886 2932 6852" },
+                { icon: <MapPin size={18} />, label: "Address", val: "臺北市大安區延吉街177號" },
               ].map((c) => (
                 <div key={c.label} className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
@@ -91,13 +91,8 @@ export default function Contact() {
           style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
           <Logo size={30} />
           <p className="text-xs text-center" style={{ color: "rgba(232,232,232,0.25)" }}>
-            © 2024 暖流行銷 Warm Flow Marketing. All rights reserved.
+            © 2021 暖流行銷 Warm Flow Marketing. All rights reserved.
           </p>
-          <div className="flex gap-6 text-xs" style={{ color: "rgba(232,232,232,0.35)" }}>
-            <a href="#" className="hover:text-orange-400 transition-colors">Instagram</a>
-            <a href="#" className="hover:text-orange-400 transition-colors">Facebook</a>
-            <a href="#" className="hover:text-orange-400 transition-colors">LinkedIn</a>
-          </div>
         </motion.div>
       </div>
     </section>
