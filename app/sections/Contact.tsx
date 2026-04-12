@@ -91,7 +91,7 @@ export default function Contact() {
                 >
                   <div className="text-5xl mb-4">🎉</div>
                   <h3 className="text-xl font-bold mb-2" style={{ color: "#E8E8E8" }}>收到你的諮詢了！</h3>
-                  <p className="text-sm" style={{ color: "rgba(232,232,232,0.5)" }}>我們會在 24 小時內與你聯繫。</p>
+                  <p className="text-sm" style={{ color: "rgba(232,232,232,0.5)" }}>我們會在24小時內與你聯繫。</p>
                 </motion.div>
               ) : (
                 <div className="space-y-5">
