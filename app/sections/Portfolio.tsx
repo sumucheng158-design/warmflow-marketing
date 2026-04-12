@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion";
 
 const cases = [
   { id: 1, title: "浪潮音樂節 2023", category: "音樂節", year: "2023", desc: "3天・8個舞台・12萬人次。從音效設計到燈光秀，打造全台最具沉浸感的戶外音樂體驗。", tags: ["音樂", "沉浸", "大型"], color: "#FF6B35" ,image: "/images/case1.png" },
-  { id: 2, title: "Nike Air 快閃體驗店", category: "品牌活動", year: "2023", desc: "72小時快閃限定。互動裝置、限量聯名、社群引爆——開店首日線上聲量達230萬次。", tags: ["品牌", "快閃", "社群"], color: "#FF9A5C" ,image: "/images/case2.webg" },
+  { id: 2, title: "Nike Air 快閃體驗店", category: "品牌活動", year: "2023", desc: "72小時快閃限定。互動裝置、限量聯名、社群引爆——開店首日線上聲量達230萬次。", tags: ["品牌", "快閃", "社群"], color: "#FF9A5C" ,image: "/images/case2.jpg" },
   { id: 3, title: "台大嘉年華 × 暖流", category: "校園活動", year: "2023", desc: "結合音樂表演與沉浸藝術裝置，讓台大校慶創下史上最高參與人次紀錄。", tags: ["校園", "藝術", "跨界"], color: "#FFB347" ,image: "/images/case3.png" },
   { id: 4, title: "Maison 品牌年會", category: "品牌活動", year: "2022", desc: "為國際精品打造的沉浸式年會，400位貴賓・6小時奢華體驗・零失誤執行。", tags: ["奢華", "企業", "精品"], color: "#FF6B35" ,image: "/images/case4.png" },
   { id: 5, title: "夏日電音祭", category: "音樂節", year: "2022", desc: "結合光雕投影、舞台機械臂與頂尖DJ陣容，刷新台灣電音節的視覺標準。", tags: ["電音", "科技", "視覺"], color: "#FF9A5C" ,image: "/images/case5.jpg" },
