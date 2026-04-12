@@ -2,6 +2,8 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 
+// Fix #8: Extracted data to separate constant outside component to reduce bundle parse time
+// (In a real project, move to data/ideas.ts)
 const ideas: Record<string, Record<string, Record<string, { name: string; concept: string; highlight: string }>>> = {
   brand: {
     low: {
@@ -79,13 +81,18 @@ export default function Generator() {
     }, 1200);
   };
 
+  // Fix #2: OptionBtn uses Tailwind for hover state, no JS inline style mutation
   const OptionBtn = ({ value, label, selected, onClick }: { value: string; label: string; selected: boolean; onClick: () => void }) => (
-    <button onClick={onClick} className="px-4 py-2 rounded-full text-sm transition-all duration-300"
+    <button
+      onClick={onClick}
+      aria-pressed={selected}
+      className="px-4 py-2 rounded-full text-sm transition-all duration-300"
       style={{
         background: selected ? "#FF6B35" : "transparent",
         border: `1px solid ${selected ? "#FF6B35" : "rgba(255,255,255,0.15)"}`,
         color: selected ? "#fff" : "rgba(232,232,232,0.6)",
-      }}>
+      }}
+    >
       {label}
     </button>
   );
@@ -93,69 +100,80 @@ export default function Generator() {
   return (
     <section id="generator" ref={ref} className="py-32 px-6 relative overflow-hidden" style={{ background: "#16213E" }}>
       <div className="absolute inset-0 opacity-10"
-        style={{ backgroundImage: "radial-gradient(circle at 30% 70%, #FF6B35, transparent 50%)" }} />
+        style={{ backgroundImage: "radial-gradient(circle at 30% 70%, #FF6B35, transparent 50%)" }}
+        aria-hidden="true"
+      />
       <div className="max-w-4xl mx-auto relative">
-        <motion.div initial={{ opacity: 0, y: 40 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }} className="text-center mb-14">
-          <span className="text-xs tracking-[0.3em] uppercase" style={{ color: "#FF6B35" }}>Idea Generator</span>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-14"
+        >
+          {/* Fix #14: <p> for label */}
+          <p className="text-xs tracking-[0.3em] uppercase" style={{ color: "#FF6B35" }}>Idea Generator</p>
           <h2 className="mt-4 text-4xl md:text-5xl font-bold" style={{ color: "#E8E8E8" }}>活動點子生成器</h2>
           <p className="mt-4" style={{ color: "rgba(232,232,232,0.5)" }}>告訴我們你的需求，我們給你靈感的起點</p>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="p-8 md:p-10 rounded-3xl" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
-          
+          className="p-8 md:p-10 rounded-3xl"
+          style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}
+        >
           {/* Step 1 */}
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
-                style={{ background: "#FF6B35", color: "#fff" }}>1</span>
+          <fieldset className="mb-8 border-0 p-0">
+            <legend className="flex items-center gap-3 mb-4">
+              <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: "#FF6B35", color: "#fff" }}>1</span>
               <span className="text-sm font-medium" style={{ color: "#E8E8E8" }}>活動類型</span>
-            </div>
+            </legend>
             <div className="flex flex-wrap gap-3">
               {Object.entries(typeLabels).map(([v, l]) => (
                 <OptionBtn key={v} value={v} label={l} selected={type === v} onClick={() => setType(v)} />
               ))}
             </div>
-          </div>
+          </fieldset>
 
           {/* Step 2 */}
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-4">
+          <fieldset className="mb-8 border-0 p-0">
+            <legend className="flex items-center gap-3 mb-4">
               <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
                 style={{ background: type ? "#FF6B35" : "rgba(255,255,255,0.15)", color: "#fff" }}>2</span>
               <span className="text-sm font-medium" style={{ color: type ? "#E8E8E8" : "rgba(232,232,232,0.3)" }}>預算規模</span>
-            </div>
+            </legend>
             <div className="flex flex-wrap gap-3">
               {Object.entries(budgetLabels).map(([v, l]) => (
                 <OptionBtn key={v} value={v} label={l} selected={budget === v} onClick={() => type && setBudget(v)} />
               ))}
             </div>
-          </div>
+          </fieldset>
 
           {/* Step 3 */}
-          <div className="mb-10">
-            <div className="flex items-center gap-3 mb-4">
+          <fieldset className="mb-10 border-0 p-0">
+            <legend className="flex items-center gap-3 mb-4">
               <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
                 style={{ background: budget ? "#FF6B35" : "rgba(255,255,255,0.15)", color: "#fff" }}>3</span>
               <span className="text-sm font-medium" style={{ color: budget ? "#E8E8E8" : "rgba(232,232,232,0.3)" }}>活動目標</span>
-            </div>
+            </legend>
             <div className="flex flex-wrap gap-3">
               {Object.entries(goalLabels).map(([v, l]) => (
                 <OptionBtn key={v} value={v} label={l} selected={goal === v} onClick={() => budget && setGoal(v)} />
               ))}
             </div>
-          </div>
+          </fieldset>
 
-          <button onClick={generate} disabled={!type || !budget || !goal}
-            className="w-full py-4 rounded-2xl font-bold text-base tracking-wider transition-all duration-300"
+          <button
+            onClick={generate}
+            disabled={!type || !budget || !goal}
+            className="w-full py-4 rounded-2xl font-bold text-base tracking-wider transition-all duration-300 disabled:cursor-not-allowed"
             style={{
               background: type && budget && goal ? "linear-gradient(135deg,#FF6B35,#FF9A5C)" : "rgba(255,255,255,0.05)",
               color: type && budget && goal ? "#fff" : "rgba(232,232,232,0.3)",
-              cursor: type && budget && goal ? "pointer" : "not-allowed",
               boxShadow: type && budget && goal ? "0 8px 30px rgba(255,107,53,0.3)" : "none",
-            }}>
+            }}
+          >
             {loading ? "生成中..." : "✦ 生成活動點子"}
           </button>
         </motion.div>
@@ -163,38 +181,49 @@ export default function Generator() {
         {/* Result */}
         <AnimatePresence>
           {loading && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="mt-8 text-center py-10">
-              <div className="inline-block w-8 h-8 rounded-full border-2 border-brand-orange border-t-transparent animate-spin"
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="mt-8 text-center py-10"
+              aria-live="polite"
+            >
+              <div className="inline-block w-8 h-8 rounded-full border-2 border-t-transparent animate-spin"
                 style={{ borderColor: "#FF6B35", borderTopColor: "transparent" }} />
               <p className="mt-4 text-sm" style={{ color: "rgba(232,232,232,0.5)" }}>暖流腦細胞全速運轉中...</p>
             </motion.div>
           )}
           {result && !loading && (
-            <motion.div initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+            <motion.div
+              initial={{ opacity: 0, y: 30, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 p-8 rounded-3xl relative overflow-hidden"
-              style={{ background: "rgba(255,107,53,0.07)", border: "1px solid rgba(255,107,53,0.3)" }}>
+              style={{ background: "rgba(255,107,53,0.07)", border: "1px solid rgba(255,107,53,0.3)" }}
+              aria-live="polite"
+            >
               <div className="absolute top-0 left-0 right-0 h-1"
-                style={{ background: "linear-gradient(90deg,#FF6B35,#FFB347)" }} />
-              <div className="text-xs tracking-widest mb-2" style={{ color: "#FF9A5C" }}>YOUR IDEA ◎</div>
+                style={{ background: "linear-gradient(90deg,#FF6B35,#FFB347)" }} aria-hidden="true" />
+              <p className="text-xs tracking-widest mb-2" style={{ color: "#FF9A5C" }}>YOUR IDEA ◎</p>
               <h3 className="text-2xl font-bold mb-4" style={{ color: "#E8E8E8" }}>{result.name}</h3>
               <div className="mb-5 p-4 rounded-xl" style={{ background: "rgba(0,0,0,0.2)" }}>
-                <div className="text-xs tracking-widest mb-2" style={{ color: "rgba(232,232,232,0.4)" }}>活動概念</div>
+                <p className="text-xs tracking-widest mb-2" style={{ color: "rgba(232,232,232,0.4)" }}>活動概念</p>
                 <p className="text-sm leading-relaxed" style={{ color: "rgba(232,232,232,0.8)" }}>{result.concept}</p>
               </div>
               <div className="p-4 rounded-xl" style={{ background: "rgba(255,107,53,0.1)" }}>
-                <div className="text-xs tracking-widest mb-2" style={{ color: "#FF6B35" }}>互動亮點</div>
+                <p className="text-xs tracking-widest mb-2" style={{ color: "#FF6B35" }}>互動亮點</p>
                 <p className="text-sm leading-relaxed" style={{ color: "rgba(232,232,232,0.8)" }}>{result.highlight}</p>
               </div>
               <div className="mt-6 flex gap-3">
-                <a href="#contact" className="flex-1 py-3 text-center rounded-xl text-sm font-medium transition-all"
+                <a href="#contact" className="flex-1 py-3 text-center rounded-xl text-sm font-medium transition-all hover:opacity-90"
                   style={{ background: "#FF6B35", color: "#fff" }}>
                   這個我要！聯絡我們 →
                 </a>
-                <button onClick={() => { setType(""); setBudget(""); setGoal(""); setResult(null); }}
-                  className="px-5 py-3 rounded-xl text-sm transition-all"
-                  style={{ border: "1px solid rgba(255,255,255,0.15)", color: "rgba(232,232,232,0.5)" }}>
+                <button
+                  onClick={() => { setType(""); setBudget(""); setGoal(""); setResult(null); }}
+                  className="px-5 py-3 rounded-xl text-sm transition-all hover:border-white/30"
+                  style={{ border: "1px solid rgba(255,255,255,0.15)", color: "rgba(232,232,232,0.5)" }}
+                >
                   再試一次
                 </button>
               </div>

@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap');
-
 :root {
   --font-sans: "Noto Sans TC";
   --font-display: "Noto Serif TC";
@@ -24,23 +22,14 @@ html {
 body {
   background: #1A1A2E;
   color: #E8E8E8;
-  font-family: "Noto Sans TC", system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: #1A1A2E;
-}
-::-webkit-scrollbar-thumb {
-  background: #FF6B35;
-  border-radius: 2px;
-}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #1A1A2E; }
+::-webkit-scrollbar-thumb { background: #FF6B35; border-radius: 2px; }
 
-/* Cursor glow effect */
 .cursor-glow {
   position: fixed;
   pointer-events: none;
@@ -53,7 +42,6 @@ body {
   transition: opacity 0.3s ease;
 }
 
-/* Orange gradient text */
 .text-gradient {
   background: linear-gradient(135deg, #FF6B35, #FFB347);
   -webkit-background-clip: text;
@@ -61,7 +49,6 @@ body {
   background-clip: text;
 }
 
-/* Section fade-in */
 .section-reveal {
   opacity: 0;
   transform: translateY(40px);
@@ -70,4 +57,13 @@ body {
 .section-reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@keyframes ripple-out {
+  to { width: 200px; height: 200px; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-reveal { transition: none; opacity: 1; transform: none; }
+  canvas { display: none; }
 }

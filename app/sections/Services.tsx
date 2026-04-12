@@ -18,30 +18,45 @@ export default function Services() {
   return (
     <section id="services" ref={ref} className="py-32 px-6 relative" style={{ background: "#16213E" }}>
       <div className="max-w-6xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 40 }} animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }} className="text-center mb-20">
-          <span className="text-xs tracking-[0.3em] uppercase" style={{ color: "#FF6B35" }}>Services</span>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-20"
+        >
+          {/* Fix #14: semantic heading hierarchy */}
+          <p className="text-xs tracking-[0.3em] uppercase" style={{ color: "#FF6B35" }}>Services</p>
           <h2 className="mt-4 text-4xl md:text-5xl font-bold" style={{ color: "#E8E8E8" }}>
             我們能為你做什麼
           </h2>
           <p className="mt-4 text-base" style={{ color: "rgba(232,232,232,0.5)" }}>六大核心服務，從策略到落地，一手包辦</p>
         </motion.div>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s, i) => (
-            <motion.div key={s.title} initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+            <motion.article
+              key={s.title}
+              initial={{ opacity: 0, y: 50 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: i * 0.08 }}
-              className="p-8 rounded-2xl group relative overflow-hidden cursor-default"
-              style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)",
-                transition: "all 0.4s ease" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,107,53,0.35)"; (e.currentTarget as HTMLElement).style.background = "rgba(255,107,53,0.06)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.07)"; (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"; }}>
-              <div className="text-3xl mb-4">{s.icon}</div>
-              <div className="text-xs tracking-widest mb-2" style={{ color: "rgba(255,107,53,0.7)" }}>{s.tag}</div>
+              // Fix #2: hover via Tailwind group classes, no JS inline style mutation
+              className="p-8 rounded-2xl group relative overflow-hidden cursor-default
+                border transition-all duration-400
+                border-white/[0.07] bg-white/[0.02]
+                hover:border-[rgba(255,107,53,0.35)] hover:bg-[rgba(255,107,53,0.06)]"
+            >
+              <div className="text-3xl mb-4" aria-hidden="true">{s.icon}</div>
+              <p className="text-xs tracking-widest mb-2" style={{ color: "rgba(255,107,53,0.7)" }}>{s.tag}</p>
+              {/* Fix #14: h3 for service titles */}
               <h3 className="text-xl font-bold mb-3" style={{ color: "#E8E8E8" }}>{s.title}</h3>
               <p className="text-sm leading-relaxed" style={{ color: "rgba(232,232,232,0.5)" }}>{s.desc}</p>
-              <div className="mt-6 text-xs tracking-wider group-hover:translate-x-1 transition-transform"
-                style={{ color: "#FF6B35" }}>了解更多 →</div>
-            </motion.div>
+              <div
+                className="mt-6 text-xs tracking-wider group-hover:translate-x-1 transition-transform"
+                style={{ color: "#FF6B35" }}
+              >
+                了解更多 →
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>

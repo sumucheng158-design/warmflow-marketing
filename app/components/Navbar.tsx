@@ -18,9 +18,12 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Fix #11: close menu on any nav link click (including desktop anchor scrolls)
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <motion.nav
@@ -30,19 +33,22 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled ? "bg-brand-dark/90 backdrop-blur-xl border-b border-brand-orange/10 py-3" : "bg-transparent py-5"
       }`}
+      role="navigation"
+      aria-label="主要導覽"
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a href="#top">
+        <a href="#top" aria-label="回到頂部 — 暖流行銷">
           <Logo size={36} />
         </a>
 
         {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-8" role="list">
           {navItems.map((item) => (
             <li key={item.label}>
               <a
                 href={item.href}
                 className="text-sm text-brand-light/70 hover:text-brand-orange transition-colors duration-300 tracking-wider"
+                onClick={closeMenu}
               >
                 {item.label}
               </a>
@@ -52,6 +58,7 @@ export default function Navbar() {
             <a
               href="#contact"
               className="px-5 py-2 text-sm border border-brand-orange text-brand-orange rounded-full hover:bg-brand-orange hover:text-white transition-all duration-300"
+              onClick={closeMenu}
             >
               免費諮詢
             </a>
@@ -62,6 +69,9 @@ export default function Navbar() {
         <button
           className="md:hidden text-brand-light"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? "關閉選單" : "開啟選單"}
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -71,18 +81,19 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             className="md:hidden bg-brand-dark/95 backdrop-blur-xl border-t border-brand-orange/10 overflow-hidden"
           >
-            <ul className="px-6 py-6 flex flex-col gap-5">
+            <ul className="px-6 py-6 flex flex-col gap-5" role="list">
               {navItems.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
                     className="text-brand-light/80 hover:text-brand-orange transition-colors"
-                    onClick={() => setMenuOpen(false)}
+                    onClick={closeMenu}
                   >
                     {item.label}
                   </a>
